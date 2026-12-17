@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triloom-mcp"
+version = "0.2.0"
+description = "Triloom MCP: Typed Model Context Protocol (MCP) server exposing deterministic ConstructIR plasmid-to-mRNA verification, m1Psi thermodynamics, Wilson-Eulerian RNA nulls, and RNA-LNP metrology to AI agents."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Bahjat Fadi Marayati, Ph.D.", email = "314088199+Fadimarayati@users.noreply.github.com"},
+]
+requires-python = ">=3.10"
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "mrna",
+    "construct-ir",
+    "verification",
+    "pseudouridine",
+    "lnp",
+    "bioinformatics",
+    "ai-agents",
+    "triloom-bio",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+triloom-mcp = "triloom_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
