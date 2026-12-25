@@ -14,7 +14,7 @@ from .construct_ir import (
 )
 from .server import TOOLS, audit_codon_candidates, handle_jsonrpc_message, inspect_triloom_ecosystem
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "T7_CLEANCAP_PROMOTER_DNA",

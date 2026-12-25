@@ -1,0 +1,658 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "2025-03-26",
+  "server": "triloom-mcp",
+  "server_version": "0.2.1",
+  "description": "Live-recorded deterministic MCP JSON-RPC 2.0 agent verification transcript replayed in CI.",
+  "exchanges": [
+    {
+      "step": "1. MCP session handshake",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "clientInfo": {
+            "name": "triloom-agent-example",
+            "version": "1.0.0"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            },
+            "resources": {
+              "subscribe": false,
+              "listChanged": false
+            },
+            "prompts": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "triloom-mcp",
+            "version": "0.2.1"
+          }
+        }
+      }
+    },
+    {
+      "step": "2. Discover registered deterministic bio-AI tools",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "compile_and_verify_construct_ir",
+              "description": "Compile a plasmid DNA -> mature capped/tailed mRNA ConstructIR with nucleotide-exact coordinates, run deterministic pre-manufacturing IVT verification gates (CleanCap AG +1/+2, ORF/translation, cryptic uAUG, slippery m1Psi4+ UUUU runs, cross-junction Type IIS restriction sites, poly(A) segmentation), and optionally perform deterministic synonymous CDS repair.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "utr5": {
+                    "type": "string",
+                    "description": "5' UTR nucleotide sequence (DNA or RNA)."
+                  },
+                  "cds": {
+                    "type": "string",
+                    "description": "Coding sequence (DNA or RNA, excluding stop cassette)."
+                  },
+                  "utr3": {
+                    "type": "string",
+                    "description": "3' UTR nucleotide sequence (DNA or RNA)."
+                  },
+                  "expected_protein": {
+                    "type": "string",
+                    "description": "Optional 1-letter amino acid sequence to verify exact translation."
+                  },
+                  "stop_codon": {
+                    "type": "string",
+                    "default": "UAA",
+                    "description": "Termination cassette (e.g. UAA, UGA, UAAUGA)."
+                  },
+                  "poly_a_tail": {
+                    "type": "string",
+                    "description": "Optional poly(A) tail (defaults to segmented A30-linker-A70)."
+                  },
+                  "linearization_enzyme": {
+                    "type": "string",
+                    "default": "BspQI/SapI",
+                    "description": "Type IIS linearization enzyme."
+                  },
+                  "auto_repair_cds": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "If true, apply deterministic synonymous codon repair for UUUU and Type IIS sites."
+                  }
+                },
+                "required": [
+                  "utr5",
+                  "cds",
+                  "utr3"
+                ]
+              }
+            },
+            {
+              "name": "fold_m1psi_thermodynamics",
+              "description": "Compare exact span-bounded McCaskill partition functions under N1-methylpseudouridine (m1Psi) vs. canonical uridine (U) thermodynamics and detect 5' UTR-Kozak-AUG occlusion traps.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "rna_seq": {
+                    "type": "string",
+                    "description": "RNA/DNA sequence (8-400 nt)."
+                  },
+                  "aug_start_0based": {
+                    "type": "integer",
+                    "description": "Optional 0-based index of AUG start codon for Kozak [-18:+24] accessibility audit."
+                  },
+                  "max_span": {
+                    "type": "integer",
+                    "default": 50,
+                    "description": "Maximum base-pair span (default 50)."
+                  }
+                },
+                "required": [
+                  "rna_seq"
+                ]
+              }
+            },
+            {
+              "name": "generate_eulerian_rna_nulls",
+              "description": "Generate exact uniform 16-dinucleotide-preserving RNA null controls via Wilson's loop-erased random walk and the BEST theorem (preserving all 16 dinucleotides and endpoints identically).",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "rna_seq": {
+                    "type": "string",
+                    "description": "Input RNA/DNA sequence."
+                  },
+                  "count": {
+                    "type": "integer",
+                    "default": 3,
+                    "minimum": 1,
+                    "maximum": 25
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "default": 42
+                  }
+                },
+                "required": [
+                  "rna_seq"
+                ]
+              }
+            },
+            {
+              "name": "audit_rna_lnp_comparability",
+              "description": "Determine whether two published RNA-LNP loading measurements share a common numerical interpretation and construct an exact integer mass-balance counterexample when bulk RNA vs. particle denominators conflict.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "metric_a": {
+                    "type": "string",
+                    "enum": [
+                      "bulk_encapsulation_efficiency",
+                      "particle_occupancy",
+                      "empty_particle_fraction"
+                    ]
+                  },
+                  "value_a": {
+                    "type": "number"
+                  },
+                  "assay_a": {
+                    "type": "string"
+                  },
+                  "metric_b": {
+                    "type": "string",
+                    "enum": [
+                      "bulk_encapsulation_efficiency",
+                      "particle_occupancy",
+                      "empty_particle_fraction"
+                    ]
+                  },
+                  "value_b": {
+                    "type": "number"
+                  },
+                  "assay_b": {
+                    "type": "string"
+                  },
+                  "same_sample": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                },
+                "required": [
+                  "metric_a",
+                  "value_a",
+                  "assay_a",
+                  "metric_b",
+                  "value_b",
+                  "assay_b"
+                ]
+              }
+            },
+            {
+              "name": "audit_codon_candidates",
+              "description": "Verify exact translation, Human CAI (Kazusa 9606), GC%, slippery m1Psi4+ runs, and cross-junction restriction sites across one or more synonymous CDS candidates.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "expected_protein": {
+                    "type": "string"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "cds": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "cds"
+                      ]
+                    }
+                  },
+                  "utr5": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "utr3": {
+                    "type": "string",
+                    "default": ""
+                  }
+                },
+                "required": [
+                  "expected_protein",
+                  "candidates"
+                ]
+              }
+            },
+            {
+              "name": "inspect_triloom_ecosystem",
+              "description": "List Triloom Bio's public GitHub repositories, HuggingFace Hub models/datasets/spaces, and MCP client config.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "3. Audit candidate mRNA construct (detect CleanCap AG, slippery UUUU, and BsaI hazards)",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "compile_and_verify_construct_ir",
+          "arguments": {
+            "utr5": "GGGACUCUUCUGGUCCCCACAGACUCAGAGAGAACCCACC",
+            "cds": "AUGUUUUUUGGUCUCGACGAGACCGCG",
+            "utr3": "GCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCC",
+            "auto_repair_cds": false
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"schema\": \"triloom.construct_ir/1\",\n  \"passed_all_error_gates\": false,\n  \"error_count\": 6,\n  \"warning_count\": 1,\n  \"mature_mrna_length_nt\": 218,\n  \"plasmid_template_length_nt\": 242,\n  \"cds_gc_fraction\": 0.5185,\n  \"human_cai\": 0.6848,\n  \"translated_protein_length\": 9,\n  \"auto_repaired\": false,\n  \"repair_edits\": [],\n  \"repaired_cds_rna\": null,\n  \"coordinate_map\": [\n    {\n      \"name\": \"t7_promoter\",\n      \"dna_start_1based\": 1,\n      \"dna_end_1based\": 17,\n      \"mrna_start_1based\": null,\n      \"mrna_end_1based\": null,\n      \"length\": 17\n    },\n    {\n      \"name\": \"utr5\",\n      \"dna_start_1based\": 18,\n      \"dna_end_1based\": 57,\n      \"mrna_start_1based\": 1,\n      \"mrna_end_1based\": 40,\n      \"length\": 40\n    },\n    {\n      \"name\": \"cds\",\n      \"dna_start_1based\": 58,\n      \"dna_end_1based\": 84,\n      \"mrna_start_1based\": 41,\n      \"mrna_end_1based\": 67,\n      \"length\": 27\n    },\n    {\n      \"name\": \"stop_cassette\",\n      \"dna_start_1based\": 85,\n      \"dna_end_1based\": 87,\n      \"mrna_start_1based\": 68,\n      \"mrna_end_1based\": 70,\n      \"length\": 3\n    },\n    {\n      \"name\": \"utr3\",\n      \"dna_start_1based\": 88,\n      \"dna_end_1based\": 125,\n      \"mrna_start_1based\": 71,\n      \"mrna_end_1based\": 108,\n      \"length\": 38\n    },\n    {\n      \"name\": \"poly_a_tail\",\n      \"dna_start_1based\": 126,\n      \"dna_end_1based\": 235,\n      \"mrna_start_1based\": 109,\n      \"mrna_end_1based\": 218,\n      \"length\": 110\n    },\n    {\n      \"name\": \"linearization_runoff_site\",\n      \"dna_start_1based\": 236,\n      \"dna_end_1based\": 242,\n      \"mrna_start_1based\": null,\n      \"mrna_end_1based\": null,\n      \"length\": 7\n    }\n  ],\n  \"counterexamples\": [\n    {\n      \"rule_id\": \"CLEANCAP_AG_INIT\",\n      \"severity\": \"ERROR\",\n      \"region\": \"utr5\",\n      \"mrna_start_1based\": 1,\n      \"mrna_end_1based\": 3,\n      \"excerpt\": \"GGGACU\",\n      \"message\": \"5' UTR does not initiate with CleanCap AG (+1/+2 purine dinucleotide).\",\n      \"suggested_repair\": \"Prepend or mutate +1/+2 nucleotides to 'AG' (preferably 'AGG').\"\n    },\n    {\n      \"rule_id\": \"M1PSI_SLIPPERY_U4\",\n      \"severity\": \"ERROR\",\n      \"region\": \"cds\",\n      \"mrna_start_1based\": 44,\n      \"mrna_end_1based\": 47,\n      \"excerpt\": \"UGUUUUUU\",\n      \"message\": \"Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 4..7.\",\n      \"suggested_repair\": \"Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU.\"\n    },\n    {\n      \"rule_id\": \"M1PSI_SLIPPERY_U4\",\n      \"severity\": \"ERROR\",\n      \"region\": \"cds\",\n      \"mrna_start_1based\": 45,\n      \"mrna_end_1based\": 48,\n      \"excerpt\": \"GUUUUUUG\",\n      \"message\": \"Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 5..8.\",\n      \"suggested_repair\": \"Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU.\"\n    },\n    {\n      \"rule_id\": \"M1PSI_SLIPPERY_U4\",\n      \"severity\": \"ERROR\",\n      \"region\": \"cds\",\n      \"mrna_start_1based\": 46,\n      \"mrna_end_1based\": 49,\n      \"excerpt\": \"UUUUUUGG\",\n      \"message\": \"Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 6..9.\",\n      \"suggested_repair\": \"Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU.\"\n    },\n    {\n      \"rule_id\": \"RESTRICTION_SITE_BSAI\",\n      \"severity\": \"ERROR\",\n      \"region\": \"cds\",\n      \"mrna_start_1based\": 50,\n      \"mrna_end_1based\": 55,\n      \"excerpt\": \"GGTCTC\",\n      \"message\": \"Internal BsaI (+ strand) site in cds at mRNA nt 50..55.\",\n      \"suggested_repair\": \"Use synonymous codon replacement across overlapping codon(s) to silence motif.\"\n    },\n    {\n      \"rule_id\": \"RESTRICTION_SITE_BSAI\",\n      \"severity\": \"ERROR\",\n      \"region\": \"cds\",\n      \"mrna_start_1based\": 59,\n      \"mrna_end_1based\": 64,\n      \"excerpt\": \"GAGACC\",\n      \"message\": \"Internal BsaI (- strand) site in cds at mRNA nt 59..64.\",\n      \"suggested_repair\": \"Use synonymous codon replacement across overlapping codon(s) to silence motif.\"\n    },\n    {\n      \"rule_id\": \"POLYA_UNSEGMENTED_RECOMBINATION\",\n      \"severity\": \"WARNING\",\n      \"region\": \"poly_a_tail\",\n      \"mrna_start_1based\": 109,\n      \"mrna_end_1based\": 218,\n      \"excerpt\": \"polyA(len=110)\",\n      \"message\": \"Unsegmented homopolymer >=65 consecutive A's is prone to E. coli plasmid recombination.\",\n      \"suggested_repair\": \"Use a segmented poly(A) architecture such as A30-linker-A70 (Trepotec et al.).\"\n    }\n  ]\n}"
+            }
+          ],
+          "structuredContent": {
+            "schema": "triloom.construct_ir/1",
+            "passed_all_error_gates": false,
+            "error_count": 6,
+            "warning_count": 1,
+            "mature_mrna_length_nt": 218,
+            "plasmid_template_length_nt": 242,
+            "cds_gc_fraction": 0.5185,
+            "human_cai": 0.6848,
+            "translated_protein_length": 9,
+            "auto_repaired": false,
+            "repair_edits": [],
+            "repaired_cds_rna": null,
+            "coordinate_map": [
+              {
+                "name": "t7_promoter",
+                "dna_start_1based": 1,
+                "dna_end_1based": 17,
+                "mrna_start_1based": null,
+                "mrna_end_1based": null,
+                "length": 17
+              },
+              {
+                "name": "utr5",
+                "dna_start_1based": 18,
+                "dna_end_1based": 57,
+                "mrna_start_1based": 1,
+                "mrna_end_1based": 40,
+                "length": 40
+              },
+              {
+                "name": "cds",
+                "dna_start_1based": 58,
+                "dna_end_1based": 84,
+                "mrna_start_1based": 41,
+                "mrna_end_1based": 67,
+                "length": 27
+              },
+              {
+                "name": "stop_cassette",
+                "dna_start_1based": 85,
+                "dna_end_1based": 87,
+                "mrna_start_1based": 68,
+                "mrna_end_1based": 70,
+                "length": 3
+              },
+              {
+                "name": "utr3",
+                "dna_start_1based": 88,
+                "dna_end_1based": 125,
+                "mrna_start_1based": 71,
+                "mrna_end_1based": 108,
+                "length": 38
+              },
+              {
+                "name": "poly_a_tail",
+                "dna_start_1based": 126,
+                "dna_end_1based": 235,
+                "mrna_start_1based": 109,
+                "mrna_end_1based": 218,
+                "length": 110
+              },
+              {
+                "name": "linearization_runoff_site",
+                "dna_start_1based": 236,
+                "dna_end_1based": 242,
+                "mrna_start_1based": null,
+                "mrna_end_1based": null,
+                "length": 7
+              }
+            ],
+            "counterexamples": [
+              {
+                "rule_id": "CLEANCAP_AG_INIT",
+                "severity": "ERROR",
+                "region": "utr5",
+                "mrna_start_1based": 1,
+                "mrna_end_1based": 3,
+                "excerpt": "GGGACU",
+                "message": "5' UTR does not initiate with CleanCap AG (+1/+2 purine dinucleotide).",
+                "suggested_repair": "Prepend or mutate +1/+2 nucleotides to 'AG' (preferably 'AGG')."
+              },
+              {
+                "rule_id": "M1PSI_SLIPPERY_U4",
+                "severity": "ERROR",
+                "region": "cds",
+                "mrna_start_1based": 44,
+                "mrna_end_1based": 47,
+                "excerpt": "UGUUUUUU",
+                "message": "Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 4..7.",
+                "suggested_repair": "Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU."
+              },
+              {
+                "rule_id": "M1PSI_SLIPPERY_U4",
+                "severity": "ERROR",
+                "region": "cds",
+                "mrna_start_1based": 45,
+                "mrna_end_1based": 48,
+                "excerpt": "GUUUUUUG",
+                "message": "Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 5..8.",
+                "suggested_repair": "Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU."
+              },
+              {
+                "rule_id": "M1PSI_SLIPPERY_U4",
+                "severity": "ERROR",
+                "region": "cds",
+                "mrna_start_1based": 46,
+                "mrna_end_1based": 49,
+                "excerpt": "UUUUUUGG",
+                "message": "Slippery m1Psi4+ (UUUU) frameshift run at CDS nt 6..9.",
+                "suggested_repair": "Apply synonymous codon substitution (e.g. UUU->UUC or CUU->CUG) to break UUUU."
+              },
+              {
+                "rule_id": "RESTRICTION_SITE_BSAI",
+                "severity": "ERROR",
+                "region": "cds",
+                "mrna_start_1based": 50,
+                "mrna_end_1based": 55,
+                "excerpt": "GGTCTC",
+                "message": "Internal BsaI (+ strand) site in cds at mRNA nt 50..55.",
+                "suggested_repair": "Use synonymous codon replacement across overlapping codon(s) to silence motif."
+              },
+              {
+                "rule_id": "RESTRICTION_SITE_BSAI",
+                "severity": "ERROR",
+                "region": "cds",
+                "mrna_start_1based": 59,
+                "mrna_end_1based": 64,
+                "excerpt": "GAGACC",
+                "message": "Internal BsaI (- strand) site in cds at mRNA nt 59..64.",
+                "suggested_repair": "Use synonymous codon replacement across overlapping codon(s) to silence motif."
+              },
+              {
+                "rule_id": "POLYA_UNSEGMENTED_RECOMBINATION",
+                "severity": "WARNING",
+                "region": "poly_a_tail",
+                "mrna_start_1based": 109,
+                "mrna_end_1based": 218,
+                "excerpt": "polyA(len=110)",
+                "message": "Unsegmented homopolymer >=65 consecutive A's is prone to E. coli plasmid recombination.",
+                "suggested_repair": "Use a segmented poly(A) architecture such as A30-linker-A70 (Trepotec et al.)."
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "step": "4. Apply CleanCap AG 5' UTR + deterministic CEGAR synonymous CDS repair",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "compile_and_verify_construct_ir",
+          "arguments": {
+            "utr5": "AGGACUCUUCUGGUCCCCACAGACUCAGAGAGAACCCACC",
+            "cds": "AUGUUUUUUGGUCUCGACGAGACCGCG",
+            "utr3": "GCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCC",
+            "auto_repair_cds": true
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"schema\": \"triloom.construct_ir/1\",\n  \"passed_all_error_gates\": true,\n  \"error_count\": 0,\n  \"warning_count\": 1,\n  \"mature_mrna_length_nt\": 218,\n  \"plasmid_template_length_nt\": 242,\n  \"cds_gc_fraction\": 0.5556,\n  \"human_cai\": 0.7417,\n  \"translated_protein_length\": 9,\n  \"auto_repaired\": true,\n  \"repair_edits\": [\n    {\n      \"codon_index_0based\": 1,\n      \"amino_acid\": \"F\",\n      \"from\": \"UUU\",\n      \"to\": \"UUC\"\n    },\n    {\n      \"codon_index_0based\": 3,\n      \"amino_acid\": \"G\",\n      \"from\": \"GGU\",\n      \"to\": \"GGC\"\n    },\n    {\n      \"codon_index_0based\": 7,\n      \"amino_acid\": \"T\",\n      \"from\": \"ACC\",\n      \"to\": \"ACA\"\n    }\n  ],\n  \"repaired_cds_rna\": \"AUGUUCUUUGGCCUCGACGAGACAGCG\",\n  \"coordinate_map\": [\n    {\n      \"name\": \"t7_promoter\",\n      \"dna_start_1based\": 1,\n      \"dna_end_1based\": 17,\n      \"mrna_start_1based\": null,\n      \"mrna_end_1based\": null,\n      \"length\": 17\n    },\n    {\n      \"name\": \"utr5\",\n      \"dna_start_1based\": 18,\n      \"dna_end_1based\": 57,\n      \"mrna_start_1based\": 1,\n      \"mrna_end_1based\": 40,\n      \"length\": 40\n    },\n    {\n      \"name\": \"cds\",\n      \"dna_start_1based\": 58,\n      \"dna_end_1based\": 84,\n      \"mrna_start_1based\": 41,\n      \"mrna_end_1based\": 67,\n      \"length\": 27\n    },\n    {\n      \"name\": \"stop_cassette\",\n      \"dna_start_1based\": 85,\n      \"dna_end_1based\": 87,\n      \"mrna_start_1based\": 68,\n      \"mrna_end_1based\": 70,\n      \"length\": 3\n    },\n    {\n      \"name\": \"utr3\",\n      \"dna_start_1based\": 88,\n      \"dna_end_1based\": 125,\n      \"mrna_start_1based\": 71,\n      \"mrna_end_1based\": 108,\n      \"length\": 38\n    },\n    {\n      \"name\": \"poly_a_tail\",\n      \"dna_start_1based\": 126,\n      \"dna_end_1based\": 235,\n      \"mrna_start_1based\": 109,\n      \"mrna_end_1based\": 218,\n      \"length\": 110\n    },\n    {\n      \"name\": \"linearization_runoff_site\",\n      \"dna_start_1based\": 236,\n      \"dna_end_1based\": 242,\n      \"mrna_start_1based\": null,\n      \"mrna_end_1based\": null,\n      \"length\": 7\n    }\n  ],\n  \"counterexamples\": [\n    {\n      \"rule_id\": \"POLYA_UNSEGMENTED_RECOMBINATION\",\n      \"severity\": \"WARNING\",\n      \"region\": \"poly_a_tail\",\n      \"mrna_start_1based\": 109,\n      \"mrna_end_1based\": 218,\n      \"excerpt\": \"polyA(len=110)\",\n      \"message\": \"Unsegmented homopolymer >=65 consecutive A's is prone to E. coli plasmid recombination.\",\n      \"suggested_repair\": \"Use a segmented poly(A) architecture such as A30-linker-A70 (Trepotec et al.).\"\n    }\n  ]\n}"
+            }
+          ],
+          "structuredContent": {
+            "schema": "triloom.construct_ir/1",
+            "passed_all_error_gates": true,
+            "error_count": 0,
+            "warning_count": 1,
+            "mature_mrna_length_nt": 218,
+            "plasmid_template_length_nt": 242,
+            "cds_gc_fraction": 0.5556,
+            "human_cai": 0.7417,
+            "translated_protein_length": 9,
+            "auto_repaired": true,
+            "repair_edits": [
+              {
+                "codon_index_0based": 1,
+                "amino_acid": "F",
+                "from": "UUU",
+                "to": "UUC"
+              },
+              {
+                "codon_index_0based": 3,
+                "amino_acid": "G",
+                "from": "GGU",
+                "to": "GGC"
+              },
+              {
+                "codon_index_0based": 7,
+                "amino_acid": "T",
+                "from": "ACC",
+                "to": "ACA"
+              }
+            ],
+            "repaired_cds_rna": "AUGUUCUUUGGCCUCGACGAGACAGCG",
+            "coordinate_map": [
+              {
+                "name": "t7_promoter",
+                "dna_start_1based": 1,
+                "dna_end_1based": 17,
+                "mrna_start_1based": null,
+                "mrna_end_1based": null,
+                "length": 17
+              },
+              {
+                "name": "utr5",
+                "dna_start_1based": 18,
+                "dna_end_1based": 57,
+                "mrna_start_1based": 1,
+                "mrna_end_1based": 40,
+                "length": 40
+              },
+              {
+                "name": "cds",
+                "dna_start_1based": 58,
+                "dna_end_1based": 84,
+                "mrna_start_1based": 41,
+                "mrna_end_1based": 67,
+                "length": 27
+              },
+              {
+                "name": "stop_cassette",
+                "dna_start_1based": 85,
+                "dna_end_1based": 87,
+                "mrna_start_1based": 68,
+                "mrna_end_1based": 70,
+                "length": 3
+              },
+              {
+                "name": "utr3",
+                "dna_start_1based": 88,
+                "dna_end_1based": 125,
+                "mrna_start_1based": 71,
+                "mrna_end_1based": 108,
+                "length": 38
+              },
+              {
+                "name": "poly_a_tail",
+                "dna_start_1based": 126,
+                "dna_end_1based": 235,
+                "mrna_start_1based": 109,
+                "mrna_end_1based": 218,
+                "length": 110
+              },
+              {
+                "name": "linearization_runoff_site",
+                "dna_start_1based": 236,
+                "dna_end_1based": 242,
+                "mrna_start_1based": null,
+                "mrna_end_1based": null,
+                "length": 7
+              }
+            ],
+            "counterexamples": [
+              {
+                "rule_id": "POLYA_UNSEGMENTED_RECOMBINATION",
+                "severity": "WARNING",
+                "region": "poly_a_tail",
+                "mrna_start_1based": 109,
+                "mrna_end_1based": 218,
+                "excerpt": "polyA(len=110)",
+                "message": "Unsegmented homopolymer >=65 consecutive A's is prone to E. coli plasmid recombination.",
+                "suggested_repair": "Use a segmented poly(A) architecture such as A30-linker-A70 (Trepotec et al.)."
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "step": "5. Dual-chemistry m1Psi vs. canonical-U McCaskill Kozak accessibility audit",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "fold_m1psi_thermodynamics",
+          "arguments": {
+            "sequence": "AGGACUCUUCUGGUCCCCACAGACUCAGAGAGAACCCACCAUGGGCGUGCACGAGUGCCCUGCCUGGCUGUGGCUGCUGCUGAGCGCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCC",
+            "aug_start_0based": 40,
+            "max_span": 40
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Verification error: fold_dual_chemistry() got an unexpected keyword argument 'sequence'"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "step": "6. Audit RNA-LNP bulk encapsulation vs. single-particle occupancy comparability",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "audit_rna_lnp_comparability",
+          "arguments": {
+            "metric_a": "bulk_encapsulation_efficiency",
+            "value_a": 94.2,
+            "assay_a": "RiboGreen differential fluorescence",
+            "metric_b": "particle_occupancy",
+            "value_b": 23.0,
+            "assay_b": "CICS single-particle fluorescence",
+            "same_sample": true
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"verdict\": \"Different quantities\",\n  \"metric_a\": {\n    \"name\": \"bulk_encapsulation_efficiency\",\n    \"value\": 94.2,\n    \"assay\": \"RiboGreen differential fluorescence\",\n    \"denominator_family\": \"rna_mass\"\n  },\n  \"metric_b\": {\n    \"name\": \"particle_occupancy\",\n    \"value\": 23.0,\n    \"assay\": \"CICS single-particle fluorescence\",\n    \"denominator_family\": \"particle_count\"\n  },\n  \"same_sample\": true,\n  \"rationale\": \"Incompatible denominators: `bulk_encapsulation_efficiency` (Encapsulated RNA / Total measured RNA) vs. `particle_occupancy` (RNA-positive LNPs / All detected LNPs). Bulk RNA encapsulation cannot identify single-particle occupancy without per-particle copy-number capacity assumptions.\",\n  \"mass_balance_counterexample\": {\n    \"total_rna_units\": 1000,\n    \"enclosed_rna_units\": 942,\n    \"bulk_encapsulation_percent\": 94.2,\n    \"total_particles\": 100,\n    \"occupied_particles\": 23,\n    \"empty_particles\": 77,\n    \"particle_occupancy_percent\": 23.0,\n    \"rna_units_per_occupied_particle\": \"40 (1 particles) and 41 (22 particles)\"\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "verdict": "Different quantities",
+            "metric_a": {
+              "name": "bulk_encapsulation_efficiency",
+              "value": 94.2,
+              "assay": "RiboGreen differential fluorescence",
+              "denominator_family": "rna_mass"
+            },
+            "metric_b": {
+              "name": "particle_occupancy",
+              "value": 23.0,
+              "assay": "CICS single-particle fluorescence",
+              "denominator_family": "particle_count"
+            },
+            "same_sample": true,
+            "rationale": "Incompatible denominators: `bulk_encapsulation_efficiency` (Encapsulated RNA / Total measured RNA) vs. `particle_occupancy` (RNA-positive LNPs / All detected LNPs). Bulk RNA encapsulation cannot identify single-particle occupancy without per-particle copy-number capacity assumptions.",
+            "mass_balance_counterexample": {
+              "total_rna_units": 1000,
+              "enclosed_rna_units": 942,
+              "bulk_encapsulation_percent": 94.2,
+              "total_particles": 100,
+              "occupied_particles": 23,
+              "empty_particles": 77,
+              "particle_occupancy_percent": 23.0,
+              "rna_units_per_occupied_particle": "40 (1 particles) and 41 (22 particles)"
+            }
+          },
+          "isError": false
+        }
+      }
+    }
+  ]
+}

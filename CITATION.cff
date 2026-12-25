@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Triloom MCP, its ConstructIR plasmid-to-mRNA verifier, or its deterministic m1Psi/LNP MCP tools in your work, please cite it as below."
+title: "Triloom MCP: Typed Model Context Protocol (MCP) Server & Formal ConstructIR Verifier for Deterministic mRNA Biophysics, m1Psi Thermodynamics, and RNA-LNP Metrology"
+type: software
+version: "0.2.1"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/Fadimarayati/triloom-mcp"
+authors:
+  - family-names: "Marayati"
+    given-names: "Bahjat Fadi"
+    affiliation: "Triloom Bio LLC / Duke Human Vaccine Institute"
+keywords:
+  - model-context-protocol
+  - mcp
+  - mRNA
+  - ConstructIR
+  - N1-methylpseudouridine
+  - RNA-LNP
+  - bioinformatics
+  - AI agents
+  - Triloom Bio

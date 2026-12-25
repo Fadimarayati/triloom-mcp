@@ -1,5 +1,10 @@
 # Triloom MCP
 
+[![CI](https://github.com/Fadimarayati/triloom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Fadimarayati/triloom-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![MCP 2025-03-26](https://img.shields.io/badge/MCP-2025--03--26-purple.svg)](https://modelcontextprotocol.io/)
+
 **Typed Model Context Protocol (MCP) Server & Formal `ConstructIR` Verifier Exposing Deterministic mRNA Biophysics, $m^1\Psi$ Thermodynamics, Wilson–Eulerian RNA Nulls, and RNA–LNP Metrology to Frontier AI Agents**
 
 *Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)*
@@ -67,8 +72,24 @@ src/triloom_mcp/
   construct_ir.py            Formal plasmid-to-mRNA ConstructIR compiler, verifier & synonymous repair
   biophysics.py              m1Psi/U McCaskill folder, Wilson-Eulerian shuffler & RNA-LNP witness
   server.py                  Strict MCP JSON-RPC 2.0 stdio server (tools, resources, prompts)
+examples/
+  agent_audit_transcript.json Live-recorded MCP JSON-RPC 2.0 audit & repair session (CI-verified)
 tests/test_triloom_mcp.py    Live stdio subprocess protocol handshake + verifier invariant tests
 .github/workflows/ci.yml     GitHub Actions CI
+```
+
+## Citation
+
+If you use **Triloom MCP** in your research or agentic bioinformatics pipelines, please cite via [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@software{marayati2026triloom_mcp,
+  author  = {Marayati, Bahjat Fadi},
+  title   = {Triloom MCP: Typed Model Context Protocol Server and Formal ConstructIR Verifier for Deterministic mRNA Biophysics},
+  year    = {2026},
+  version = {0.2.1},
+  url     = {https://github.com/Fadimarayati/triloom-mcp}
+}
 ```
 
 ## License

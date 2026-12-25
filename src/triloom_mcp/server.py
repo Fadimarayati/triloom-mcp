@@ -36,7 +36,7 @@ from .construct_ir import (
 
 SERVER_INFO = {
     "name": "triloom-mcp",
-    "version": "0.2.0",
+    "version": "0.2.1",
 }
 PROTOCOL_VERSION = "2025-03-26"
 
