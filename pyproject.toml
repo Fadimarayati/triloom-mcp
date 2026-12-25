@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triloom-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "Triloom MCP: Typed Model Context Protocol (MCP) server exposing deterministic ConstructIR plasmid-to-mRNA verification, m1Psi thermodynamics, Wilson-Eulerian RNA nulls, and RNA-LNP metrology to AI agents."
 readme = "README.md"
 license = {text = "MIT"}

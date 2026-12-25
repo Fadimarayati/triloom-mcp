@@ -10,12 +10,15 @@ from collections import Counter
 from pathlib import Path
 
 from triloom_mcp import (
+    __version__,
     audit_rna_lnp_comparability,
     compile_and_verify_construct,
     eulerian_dinucleotide_shuffle,
     fold_dual_chemistry,
+    handle_jsonrpc_message,
     translate_cds,
 )
+from triloom_mcp.server import SERVER_INFO
 
 HBA1_UTR5 = "AGGACUCUUCUGGUCCCCACAGACUCAGAGAGAACCCACC"
 HBB_UTR3 = "GCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCC"
@@ -169,3 +172,18 @@ def test_live_stdio_mcp_jsonrpc_handshake_and_all_tools() -> None:
     finally:
         proc.stdin.close()
         proc.wait(timeout=5)
+
+
+def test_example_agent_audit_transcript_replays_deterministically() -> None:
+    """Every recorded JSON-RPC exchange in examples/agent_audit_transcript.json must replay identically."""
+    assert SERVER_INFO["version"] == __version__ == "0.2.1"
+
+    transcript_path = Path(__file__).resolve().parents[1] / "examples" / "agent_audit_transcript.json"
+    assert transcript_path.exists()
+    transcript = json.loads(transcript_path.read_text(encoding="utf-8"))
+    assert transcript["server_version"] == __version__
+    assert len(transcript["exchanges"]) == 6
+
+    for exchange in transcript["exchanges"]:
+        live_response = handle_jsonrpc_message(exchange["request"])
+        assert live_response == exchange["response"], f"Drift detected on step: {exchange['step']}"
